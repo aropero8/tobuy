@@ -734,7 +734,7 @@ function ShareSheet({ sync, hasItems, onJoin, onNotice, onClose }) {
       <h3 className="sheet-subtitle">¿Te han pasado un código?</h3>
       <form className="share-code" onSubmit={join}>
         <input
-          placeholder="Pega aquí el código"
+          placeholder="Pega el código o la invitación"
           value={code}
           autoCapitalize="off"
           autoCorrect="off"
