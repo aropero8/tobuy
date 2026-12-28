@@ -238,10 +238,19 @@ function subscribe(id) {
   );
 }
 
+// Saca el código de lo que se haya pegado: en el iPhone, al copiar la invitación de WhatsApp o Mensajes se
+// copia el mensaje entero, y a veces el código llega con comillas o caracteres invisibles. El código es la
+// última palabra de 20 letras y números (en el texto de la invitación no hay otra así).
+export function parseCode(text) {
+  const words = text.replace(/[\u200B-\u200D\u2060\uFEFF]/g, '').match(/[A-Za-z0-9]+/g) ?? [];
+  const codes = words.filter((w) => w.length === 20);
+  return codes.length ? codes[codes.length - 1] : null;
+}
+
 // Unirse a la lista de otro con su código. Hace falta conexión: el servidor comprueba que existe.
 export async function joinList(rawCode) {
-  const code = rawCode.trim();
-  if (!/^[A-Za-z0-9]{20}$/.test(code)) throw new Error('Ese código no es válido');
+  const code = parseCode(rawCode);
+  if (!code) throw new Error('Ese código no es válido: tiene que tener 20 letras y números');
   if (code === listId) throw new Error('Ya estás en esa lista');
   if (!ready) throw new Error('Aún no está conectado: prueba en un momento');
   if (!navigator.onLine) throw new Error('Hace falta conexión para unirse');
